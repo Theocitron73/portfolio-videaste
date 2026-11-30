@@ -8,14 +8,14 @@ export default function LifeLine({ currentIndex }: { currentIndex: number }) {
   const targetLength = currentIndex / 4.5;
 
   return (
-    // 1. h-[600vh] devient h-[600vh] pour couvrir les 6 sections (100vh chacune)
-    <motion.div 
-      animate={{ y: `-${currentIndex * 100}vh` }}
+    // 600 % = 6 sections de la hauteur réelle de l'écran ; chaque section = 1/6 de ce calque.
+    <motion.div
+      animate={{ y: `-${(currentIndex * 100) / 6}%` }}
       transition={{
         duration: 1.5,
         ease: [0.25, 1, 0.5, 1]
       }}
-      className="absolute inset-0 z-[20]. pointer-events-none w-full h-[600vh]"
+      className="absolute top-0 left-0 z-[1] pointer-events-none w-full h-[600%]"
     >
       <svg
         className="w-full h-full"

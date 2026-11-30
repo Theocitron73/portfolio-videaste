@@ -39,7 +39,7 @@ export default function Photos() {
       {items.map((photo, i) => (
         <div key={i} className="snap-center shrink-0 w-[70vw] p-[2vw] relative">
           {/* Compteur en bas à gauche */}
-          <div className="absolute bottom-[4vw] left-[4vw] z-50 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[2.5vw] font-bold border border-white/20">
+          <div className="absolute bottom-[4vw] left-[4vw] z-50 bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full text-white text-[11px] font-semibold tabular-nums border border-white/20">
             {offset + i + 1} / {photos.length}
           </div>
           
@@ -49,6 +49,8 @@ export default function Photos() {
               src={photo.src} 
               alt={`Photo ${offset + i + 1}`} 
               className="w-full h-full object-cover cursor-pointer"
+              loading="lazy"
+              decoding="async"
               onClick={() => setIndex(offset + i)}
               // AJOUTS ICI
               draggable="false"
@@ -63,8 +65,8 @@ export default function Photos() {
 
   return (
     // Change px-[15vw] par px-[5vw] ou px-[2vw] pour utiliser plus de largeur
-    <div id="photos" className="w-full min-h-screen pt-[9vh] md:pt-[3vh] px-[2vw] md:px-[5vw]">
-      <h2 className="text-[4vw] md:text-[2.5vw] font-black text-[#3E26FF] mb-[3vh] text-center uppercase">
+    <div id="photos" className="w-full min-h-full pt-[calc(var(--mobile-top)+0.75rem)] md:pt-[3vh] px-[2vw] md:px-[5vw]">
+      <h2 className="text-base md:text-[2.5vw] font-black text-[#3E26FF] mb-[3vh] text-center uppercase px-4 md:px-0">
         Je propose également de la photographie
       </h2>
 

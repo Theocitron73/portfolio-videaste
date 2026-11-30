@@ -127,9 +127,10 @@ export default function BackgroundBlobs({ currentIndex }: BackgroundBlobsProps) 
       
 
       <motion.div
-        animate={{ y: `-${currentIndex * 100}vh` }}
+        // 1 section = 1/3 de la hauteur de ce calque (300 %) : on reste aligné sur la vraie hauteur d'écran (dvh)
+        animate={{ y: `-${(currentIndex * 100) / 3}%` }}
         transition={{ duration: 1.5, ease: [0.25, 1, 0.5, 1] }}
-        className="w-full h-[300vh] absolute top-0 left-0"
+        className="w-full h-[300%] absolute top-0 left-0"
       >
         {shapes.map((shape) => (
           <motion.div
