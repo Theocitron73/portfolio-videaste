@@ -1,9 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Download } from 'lucide-react';
 
 export default function About() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Mobile : quand une expérience se déplie, on fait défiler la section juste assez pour que
+  // tout son texte soit visible au-dessus de la barre d'onglets (sinon le bas restait caché).
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const container = containerRef.current;
+    const item = itemRefs.current[activeIndex];
+    if (!container || !item || window.matchMedia('(min-width: 768px)').matches) return;
+
+    const id = requestAnimationFrame(() => {
+      const nav = document.querySelector<HTMLElement>('nav[aria-label="Sections"]');
+      const visibleBottom = (nav ? nav.getBoundingClientRect().top : window.innerHeight) - 12;
+      const visibleTop = container.getBoundingClientRect().top + 12;
+      const rect = item.getBoundingClientRect();
+      // On descend jusqu'à voir le bas de la carte, sans faire sortir son titre par le haut.
+      const delta = Math.min(rect.bottom - visibleBottom, rect.top - visibleTop);
+      if (delta > 0) container.scrollBy({ top: delta, behavior: 'smooth' });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [activeIndex]);
   const parcours = [
     { title: "Almé / Auto-entrepreneur", date: "(2025-Auj.)", desc: " En 2025, j'ai consolidé mes compétences dans le domaine de la mode et du prêt-à-porter en réalisant des vidéos pour les réseaux sociaux de l'entreprise Almé. Souhaitant élargir mon horizon créatif, j'ai ensuite choisi de devenir vidéaste indépendant." },
     { title: "Agence Melted", date: "(2021-2024)", desc: "Agence de vidéo à Grenoble. Préparation de matériel, cadrage, montage, motion design, sound design, veilles sur les nouvelles techniques de montages à la mode. J'ai pu développer mes compétences, mon professionnalisme et mon esprit d'équipe." },
@@ -15,11 +37,11 @@ export default function About() {
   return (
     // Sur ordinateur, les tailles utilisent min(vw, vh) : elles suivent la largeur mais ne dépassent
     // jamais ce que permet la hauteur (écrans larges mais peu hauts → plus rien n'est coupé en bas).
-    <div id="Apropos" className="h-full w-full pt-[var(--mobile-top)] pb-[calc(var(--mobile-nav-h)+0.25rem)] px-[2vw] md:p-[min(2vw,3.56vh)] text-white overflow-y-auto overscroll-contain md:overflow-hidden">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[2vw] h-full items-start">
+    <div id="Apropos" ref={containerRef} className="h-full w-full pt-[var(--mobile-top)] pb-[calc(var(--mobile-nav-h)+0.25rem)] px-[2vw] md:p-[min(2vw,3.56vh)] text-white overflow-y-auto overscroll-contain md:overflow-hidden">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-[2vw] md:h-full items-start">
         
         {/* MOITIÉ GAUCHE */}
-          <div className="relative flex flex-col h-full items-center justify-start pt-1 md:pt-[2vh]">
+          <div className="relative flex flex-col md:h-full items-center justify-start pt-1 md:pt-[2vh]">
             <h1 className="relative z-10 text-xl md:text-[min(3.5vw,6.2vh)] font-black uppercase text-center w-full drop-shadow-lg -mb-2 md:-mb-[min(2vw,3.56vh)]">
               A Propos de moi
             </h1>
@@ -42,14 +64,14 @@ export default function About() {
             </a>
           </div>
 
-    <div className="flex flex-col gap-[1vh] h-full justify-center items-start w-full mt-4 md:mt-0">
+    <div className="flex flex-col gap-[1vh] md:h-full justify-center items-start w-full mt-4 md:mt-0">
       <div className="w-[90%] md:w-[85%] relative ml-[3vw] md:ml-0">
         <div className="absolute left-[-1.5vw] top-[1vw] bottom-[1vw] w-[0.2vw] bg-[#3E26FF]/30 z-0" />
         
         {parcours.map((item, index) => {
           const isActive = activeIndex === index;
           return (
-          <div key={index} className="relative group mb-2 md:mb-[1vh]">
+          <div key={index} ref={(el) => { itemRefs.current[index] = el; }} className="relative group mb-2 md:mb-[1vh] scroll-mb-4">
             {/* Point de la frise : purement décoratif. pointer-events-none → le survoler ne déclenche plus
                 l'affichage du texte (il suit seulement le survol de la carte). */}
             <div className={`pointer-events-none absolute left-[-2.15vw] top-[1.5vw] w-[1.5vw] h-[1.5vw] rounded-full z-10 transition-all duration-300 border-[0.2vw] border-[#111] ${isActive ? 'bg-white scale-110' : 'bg-[#3E26FF] md:group-hover:bg-white md:group-hover:scale-110'}`} />

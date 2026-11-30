@@ -55,7 +55,9 @@ function Carousel({ items, offset, onOpen }: { items: Photo[]; offset: number; o
   return (
     <div className="md:hidden flex gap-[2vw] overflow-x-auto snap-x snap-mandatory pb-[1vh] scrollbar-hide">
       {items.map((photo, i) => (
-        <div key={photo.src} className="snap-center shrink-0 w-[70vw] p-[2vw] relative">
+        // Largeur limitée par la hauteur d'écran : les 2 rangées de photos carrées tiennent
+        // toujours entre le titre (~7,5rem) et la barre d'onglets, même sur un écran court.
+        <div key={photo.src} className="snap-center shrink-0 w-[min(70vw,calc((100dvh-var(--mobile-nav-h)-7.5rem)/2))] p-[2vw] relative">
           {/* Compteur en bas à gauche */}
           <div className="absolute bottom-[4vw] left-[4vw] z-50 bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full text-white text-[11px] font-semibold tabular-nums border border-white/20">
             {offset + i + 1} / {photos.length}
@@ -88,7 +90,7 @@ export default function Photos() {
   const group2 = photos.slice(midPoint);
 
   return (
-    <div id="photos" className="w-full min-h-full pt-[calc(var(--mobile-top)+0.75rem)] md:pt-[3vh] px-[2vw] md:px-[5vw]">
+    <div id="photos" className="w-full min-h-full pt-[calc(var(--mobile-top)+0.75rem)] pb-[calc(var(--mobile-nav-h)+0.5rem)] md:pt-[3vh] md:pb-0 px-[2vw] md:px-[5vw]">
       <h2 className="text-base md:text-[2.5vw] font-black text-[#3E26FF] mb-[3vh] text-center uppercase px-4 md:px-0">
         Je propose également de la photographie
       </h2>
