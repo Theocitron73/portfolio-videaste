@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Image from 'next/image';
 import { Download } from 'lucide-react';
 
 export default function About() {
@@ -25,7 +26,8 @@ export default function About() {
             
             {/* Portrait plus compact sur mobile pour que tout le parcours tienne à l'écran */}
             <div className="relative z-20 w-[80%] h-[19vh] md:h-[65%] flex items-center justify-center">
-              <img src="images/DSC07079.png" alt="Portrait" className="w-full h-full object-contain" />
+              {/* PNG d'origine : 4 Mo, 4694 px de large → next/image sert un WebP à la taille affichée */}
+              <Image src="/images/DSC07079.png" alt="Portrait de Théo Lebarbier" fill sizes="(min-width: 768px) 40vw, 80vw" className="object-contain" />
             </div>
 
             {/* Le texte remonte sur le bas du portrait */}

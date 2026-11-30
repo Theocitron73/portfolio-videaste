@@ -20,7 +20,7 @@ export default function HeroHeader() {
             fill
             sizes="100vw"
             className="object-contain object-bottom"
-            priority
+            preload
           />
         </div>
       </div>
@@ -55,14 +55,15 @@ export default function HeroHeader() {
 
         {/* MOBILE / TABLETTE : la photo prend la place restante entre le showreel et le parcours.
             Sur grand écran, cette colonne reste vide (la photo est en fond, juste derrière). */}
-        <div className="relative flex-1 min-h-[140px] lg:min-h-0 lg:flex-none lg:h-full lg:invisible -mb-4 md:-mb-6">
+        {/* min-h faible : sur les écrans courts, c'est la photo qui rétrécit, jamais le parcours qui est coupé */}
+        <div className="relative flex-1 min-h-16 lg:min-h-0 lg:flex-none lg:h-full lg:invisible -mb-4 md:-mb-6">
           <Image
             src="/images/IMG_3470.png"
             alt=""
             fill
             sizes="(min-width: 1024px) 1px, 100vw"
             className="object-contain object-bottom lg:hidden"
-            priority
+            preload
           />
           {/* Fondu en bas de la photo pour qu'elle se fonde dans le fond, au-dessus du parcours */}
           <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#18181b] to-transparent lg:hidden" />

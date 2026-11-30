@@ -578,7 +578,7 @@ export default function PortfolioRealisation() {
           Grâce à ma polyvalence, je peux être votre <span className="inline-block">couteau suisse</span> de la <span className="inline-block">vidéo</span>
         </p>
         
-        <p className="text-[#3E26FF] font-black text-[11px] md:text-[1.25vw] uppercase tracking-[0.1em] max-w-5xl mx-auto leading-relaxed text-center px-4">
+        <p className="text-[#3E26FF] font-black text-[11px] md:text-[1.25vw] uppercase tracking-[0.1em] max-w-5xl mx-auto leading-snug md:leading-relaxed text-center px-4">
           <span className="whitespace-nowrap">Motion design, Aftermovie,</span>{" "} 
           <span className="whitespace-nowrap">Promotionnel, Institutionnel,</span>{" "} 
           <span className="whitespace-nowrap">Reportage,</span>{" "} 
@@ -586,7 +586,7 @@ export default function PortfolioRealisation() {
         </p>
       </div>
 
-      <div className="flex justify-center mb-[3vh] px-4">
+      <div className="flex justify-center mb-3 md:mb-[3vh] px-4">
         <div
           role="tablist"
           aria-label="Catégories de réalisations"
@@ -651,7 +651,7 @@ export default function PortfolioRealisation() {
               {categories[activeTab as keyof typeof categories].videos
                 .slice(0, Math.ceil(categories[activeTab as keyof typeof categories].videos.length / 2))
                 .map((video) => (
-                  <div key={video.id} className="snap-center shrink-0 w-[80vw] relative">
+                  <div key={video.id} className="snap-center shrink-0 w-[76vw] relative">
                     <VideoCard video={video} />
                   </div>
                 ))}
@@ -661,7 +661,7 @@ export default function PortfolioRealisation() {
               {categories[activeTab as keyof typeof categories].videos
                 .slice(Math.ceil(categories[activeTab as keyof typeof categories].videos.length / 2))
                 .map((video) => (
-                  <div key={video.id} className="snap-center shrink-0 w-[80vw] relative">
+                  <div key={video.id} className="snap-center shrink-0 w-[76vw] relative">
                     <VideoCard video={video} />
                   </div>
                 ))}
