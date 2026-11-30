@@ -1,3 +1,4 @@
+import Image from "next/image";
 import SocialLinks from "./SocialsLinks";
 
 export default function Contact() {
@@ -35,14 +36,15 @@ export default function Contact() {
       </div>
 
       {/* CÔTÉ DROIT : Image — sur mobile elle prend la place restante au lieu de déborder */}
-      <div className="w-full md:absolute md:right-0 md:top-0 md:bottom-0 md:w-[50%] flex-1 min-h-0 md:h-full flex justify-end items-end">
-        <img
-          src="images/IMG_3520.png"
-          alt="Portrait vidéaste"
-          loading="lazy"
-          decoding="async"
-          // object-contain + object-right permet de garder l'image entière et collée à droite
-          className="h-full w-auto max-w-full object-contain object-right object-bottom scale-x-[-1]"
+      <div className="w-full md:absolute md:right-0 md:top-0 md:bottom-0 md:w-[50%] flex-1 min-h-0 md:h-full relative">
+        {/* PNG d'origine : 9,2 Mo → next/image sert un WebP à la taille affichée.
+            L'image est retournée (scale-x-[-1]) : "left" ici = collée à droite à l'écran. */}
+        <Image
+          src="/images/IMG_3520.png"
+          alt="Théo Lebarbier avec sa caméra"
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-contain object-left-bottom scale-x-[-1]"
         />
 
       </div>

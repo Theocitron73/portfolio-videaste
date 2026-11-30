@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   description: "Cadreur, Monteur et Motion Designer",
 };
 
-// viewportFit "cover" : le site s'étend sous l'encoche / la barre d'accueil des iPhone,
-// et env(safe-area-inset-*) donne les marges à respecter (utilisées par la barre d'onglets).
+// Pas de viewportFit "cover" : avec, Chrome Android ajoutait la hauteur de sa barre de gestes
+// sous la barre d'onglets (≈ 50 px vides). Sans, le navigateur garde lui-même la page
+// au-dessus des barres système, sur Android comme sur iPhone.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
   themeColor: "#18181b",
 };
 

@@ -140,7 +140,10 @@ export default function Home() {
         className="relative z-10 w-full h-full"
       >
         {SECTIONS.map((section) => (
-          <div key={section.id} className="h-full w-full overflow-hidden">
+          // Mobile : si une section ne tient pas sur un petit écran, elle défile au lieu d'être coupée
+          // (le swipe ne change de section qu'une fois arrivé en haut / en bas). Ordinateur : inchangé.
+          <div key={section.id} className="h-full w-full overflow-x-hidden overflow-y-auto overscroll-contain scrollbar-none md:overflow-hidden">
+
             {section.component}
           </div>
         ))}
