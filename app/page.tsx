@@ -58,42 +58,70 @@ export default function Home() {
       }, 1500); // Correspond à la durée de l'animation
     };
 
-    // Gestion du tactile pour smartphone
+    // Gestion du tactile pour smartphone : on décide au relâcher du doigt,
+    // et seulement pour un vrai glissement vertical (pas un swipe de carrousel).
+    let startX = 0;
     let startY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      startY = e.touches[0].clientY;
+    let ignoreGesture = false;
+    // Si le doigt part d'une zone qui défile verticalement (ex. « À propos » sur mobile),
+    // on ne change de section qu'une fois arrivé en haut / en bas de cette zone.
+    let scroller: HTMLElement | null = null;
+    let scrollerAtTop = true;
+    let scrollerAtBottom = true;
+
+    const findVerticalScroller = (el: HTMLElement | null) => {
+      while (el && el !== document.body) {
+        const overflowY = getComputedStyle(el).overflowY;
+        if ((overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight + 8) return el; // quelques px de débordement ne comptent pas
+        el = el.parentElement;
+      }
+      return null;
     };
 
-    const handleTouchMove = (e: TouchEvent) => {
-      if (isScrolling.current) return;
-      const moveY = e.touches[0].clientY;
-      const diffY = startY - moveY;
+    const handleTouchStart = (e: TouchEvent) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      const target = e.target as HTMLElement | null;
+      // Pas de changement de section depuis la visionneuse photo ou une vidéo en plein écran.
+      ignoreGesture = !!target?.closest(".yarl__root") || !!document.fullscreenElement;
+      scroller = findVerticalScroller(target);
+      scrollerAtTop = !scroller || scroller.scrollTop <= 0;
+      scrollerAtBottom = !scroller || scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+    };
 
-      if (Math.abs(diffY) > 50) {
-        isScrolling.current = true;
-        if (diffY > 0) {
-          if (currentIndex < SECTIONS.length - 1) setCurrentIndex((prev) => prev + 1);
-          else setCurrentIndex(0);
-        } else {
-          if (currentIndex > 0) setCurrentIndex((prev) => prev - 1);
-        }
-        setTimeout(() => { isScrolling.current = false; }, 1500);
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (isScrolling.current || ignoreGesture) return;
+      const touch = e.changedTouches[0];
+      const diffX = startX - touch.clientX;
+      const diffY = startY - touch.clientY;
+
+      if (Math.abs(diffY) < 60 || Math.abs(diffY) < Math.abs(diffX) * 1.5) return;
+      if (diffY > 0 && !scrollerAtBottom) return;
+      if (diffY < 0 && !scrollerAtTop) return;
+
+      isScrolling.current = true;
+      if (diffY > 0) {
+        if (currentIndex < SECTIONS.length - 1) setCurrentIndex((prev) => prev + 1);
+        else setCurrentIndex(0);
+      } else {
+        if (currentIndex > 0) setCurrentIndex((prev) => prev - 1);
       }
+      setTimeout(() => { isScrolling.current = false; }, 1500);
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
-    window.addEventListener("touchstart", handleTouchStart);
-    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
     return () => {
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
     };
   }, [currentIndex]);
 
  return (
-    <main id="main-container" className="relative h-screen w-full overflow-hidden bg-[#18181b]">
+    <main id="main-container" className="relative h-dvh w-full overflow-hidden bg-[#18181b]">
       <BackgroundBlobs currentIndex={currentIndex} />
       <LifeLine currentIndex={currentIndex} />
       
@@ -104,12 +132,15 @@ export default function Home() {
       <SocialLinks />
 
       <motion.div
-        animate={{ y: `-${currentIndex * 100}vh` }}
+        // Déplacement en % de la hauteur réelle de l'écran (h-dvh), pas en vh :
+        // sur mobile, 100vh ignore les barres du navigateur et décale les sections.
+        animate={{ y: `-${currentIndex * 100}%` }}
         transition={{ duration: 1.5, ease: [0.25, 1, 0.5, 1] }}
-        className="w-full h-full"
+        // z-10 : le contenu passe devant la ligne de vie (z-[1]) et les formes du fond (z-0)
+        className="relative z-10 w-full h-full"
       >
         {SECTIONS.map((section) => (
-          <div key={section.id} className="h-screen w-full">
+          <div key={section.id} className="h-full w-full overflow-hidden">
             {section.component}
           </div>
         ))}

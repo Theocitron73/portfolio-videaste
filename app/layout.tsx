@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   description: "Cadreur, Monteur et Motion Designer",
 };
 
+// viewportFit "cover" : le site s'étend sous l'encoche / la barre d'accueil des iPhone,
+// et env(safe-area-inset-*) donne les marges à respecter (utilisées par la barre d'onglets).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#18181b",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -30,15 +39,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* ⚡ Pré-connexion ultra-rapide à votre bucket Cloudflare R2 */}
+        {/* ⚡ Pré-connexion au domaine des vidéos (bucket R2 servi via Cloudflare).
+            Pas de crossOrigin : les <video> se chargent sans CORS, la connexion préparée doit correspondre. */}
         <link
           rel="preconnect"
-          href="https://pub-f0790ecb785044afb7436b56be8426ce.r2.dev"
-          crossOrigin="anonymous"
+          href="https://videos.theolebarbier.fr"
         />
         <link
           rel="dns-prefetch"
-          href="https://pub-f0790ecb785044afb7436b56be8426ce.r2.dev"
+          href="https://videos.theolebarbier.fr"
         />
       </head>
       <body className="h-full bg-[#18181b] text-white overflow-x-hidden">

@@ -9,6 +9,14 @@ html, body {
   overflow: hidden; /* Empêche le scroll natif brutal */
 }
 
+html {
+  /* Hauteur de la barre d'onglets mobile (en bas), barre d'accueil iPhone comprise.
+     Les sections réservent cet espace en bas sur mobile. */
+  --mobile-nav-h: calc(3.75rem + env(safe-area-inset-bottom));
+  /* Marge haute des sections sur mobile (encoche iPhone comprise) */
+  --mobile-top: max(1.25rem, env(safe-area-inset-top));
+}
+
 #main-container {
   scroll-padding-top: 0px;
 }

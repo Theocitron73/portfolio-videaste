@@ -1,30 +1,52 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { FaHome, FaFilm, FaCamera, FaUser, FaTools, FaEnvelope } from "react-icons/fa";
 
+// label : menu latéral (ordinateur) — short : barre du bas (mobile), assez court pour 6 onglets sur 360 px
 const SECTIONS = [
-  { id: "hero", label: "ACCUEIL", icon: <FaHome /> },
-  { id: "portfolio", label: "RÉALISATIONS", icon: <FaFilm /> },
-  { id: "photos", label: "PHOTOGRAPHIES", icon: <FaCamera /> },
-  { id: "Apropos", label: "À PROPOS", icon: <FaUser /> },
-  { id: "competences", label: "COMPÉTENCES", icon: <FaTools /> },
-  { id: "contact", label: "CONTACT", icon: <FaEnvelope /> },
+  { id: "hero", label: "ACCUEIL", short: "Accueil", icon: <FaHome /> },
+  { id: "portfolio", label: "RÉALISATIONS", short: "Vidéos", icon: <FaFilm /> },
+  { id: "photos", label: "PHOTOGRAPHIES", short: "Photos", icon: <FaCamera /> },
+  { id: "Apropos", label: "À PROPOS", short: "Profil", icon: <FaUser /> },
+  { id: "competences", label: "COMPÉTENCES", short: "Skills", icon: <FaTools /> },
+  { id: "contact", label: "CONTACT", short: "Contact", icon: <FaEnvelope /> },
 ];
 
 export default function SidebarMenu({ currentIndex, onNavigate }: { currentIndex: number, onNavigate: (index: number) => void }) {
   return (
     <>
-      {/* MENU MOBILE : Icônes en haut */}
-      <nav className="fixed top-0 left-0 w-full z-50 flex md:hidden justify-between items-center px-4 py-4 bg-[#18181b]/80 backdrop-blur-sm">
-        {SECTIONS.map((section, index) => (
-          <button 
-            key={section.id} 
-            onClick={() => onNavigate(index)}
-            className={`p-2 transition-colors ${currentIndex === index ? "text-[#3E26FF]" : "text-white/50"}`}
-          >
-            {section.icon}
-          </button>
-        ))}
+      {/* MENU MOBILE : barre d'onglets en bas, à portée de pouce (hauteur = --mobile-nav-h dans globals.css) */}
+      <nav
+        aria-label="Sections"
+        className="fixed bottom-0 left-0 w-full z-50 md:hidden h-[var(--mobile-nav-h)] pb-[env(safe-area-inset-bottom)] px-1.5 bg-[#18181b]/85 backdrop-blur-lg border-t border-white/[0.06] grid grid-cols-6"
+      >
+        {SECTIONS.map((section, index) => {
+          const isActive = currentIndex === index;
+          return (
+            <button
+              key={section.id}
+              onClick={() => onNavigate(index)}
+              aria-label={section.label}
+              aria-current={isActive ? "page" : undefined}
+              className={`relative flex flex-col items-center justify-center gap-1 transition-colors ${isActive ? "text-white" : "text-white/45 active:text-white/80"}`}
+            >
+              <span className="relative flex items-center justify-center w-11 h-7 text-[16px]">
+                {isActive && (
+                  <motion.span
+                    layoutId="mobile-nav-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[#3E26FF] shadow-[0_4px_14px_-4px_rgba(62,38,255,0.9)]"
+                  />
+                )}
+                <span className="relative">{section.icon}</span>
+              </span>
+              <span className={`text-[10.5px] leading-none tracking-tight ${isActive ? "font-semibold" : "font-medium"}`}>
+                {section.short}
+              </span>
+            </button>
+          );
+        })}
       </nav>
 
       {/* MENU DESKTOP : Texte latéral */}
