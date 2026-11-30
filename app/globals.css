@@ -10,11 +10,13 @@ html, body {
 }
 
 html {
-  /* Hauteur de la barre d'onglets mobile (en bas), barre d'accueil iPhone comprise.
-     Les sections réservent cet espace en bas sur mobile. */
-  --mobile-nav-h: calc(3.25rem + env(safe-area-inset-bottom));
-  /* Marge haute des sections sur mobile (encoche iPhone comprise) */
-  --mobile-top: max(1.25rem, env(safe-area-inset-top));
+  /* Hauteur de la barre d'onglets mobile ; les sections réservent cet espace en bas.
+     Volontairement SANS env(safe-area-inset-*) : la page ne s'étend pas sous les barres système
+     (pas de viewport-fit=cover), mais Firefox Android annonce quand même ~50 px de marge en bas,
+     ce qui créait une grande zone vide sous les onglets et cachait le bas des sections. */
+  --mobile-nav-h: 3.25rem;
+  /* Marge haute des sections sur mobile */
+  --mobile-top: 1.25rem;
 }
 
 #main-container {
